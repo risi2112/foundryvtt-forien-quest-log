@@ -304,7 +304,9 @@ export class FQLHooks
             type: FVTTCompat.get(document, 'type'),
             command: FVTTCompat.get(document, 'command'),
             img: FVTTCompat.get(document, 'img'),
-            flags: FVTTCompat.get(document, 'flags')
+            flags: FVTTCompat.get(document, 'flags'),
+            // Foundry 14.371+: the author is no longer an implicit OWNER, so grant it explicitly.
+            ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER }
          };
 
          macro = await Macro.create(macroData, { displaySheet: false });
@@ -348,7 +350,9 @@ export class FQLHooks
       const macroData = {
          name: game.i18n.format('ForienQuestLog.API.Hooks.Labels.OpenMacro', { name: quest.name }),
          type: 'script',
-         command
+         command,
+         // Foundry 14.371+: the author is no longer an implicit OWNER, so grant it explicitly.
+         ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER }
       };
 
       // Determine the image for the macro. Use the splash image if `splashAsIcon` is true otherwise the giver image.
